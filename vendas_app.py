@@ -16,3 +16,4 @@ total_fevereiro = vendas_fevereiro['valor'].sum()
 
 print(f"Total de vendas em Janeiro: {total_janeiro}")
 print(f"Total de vendas em Fevereiro: {total_fevereiro}")
+#1
