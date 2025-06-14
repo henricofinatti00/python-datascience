@@ -66,3 +66,55 @@ mediana_idade = df_limpo['Idade'].median()
 df_limpo['Idade'] = df_limpo['Idade'].fillna(mediana_idade)
 df_limpo['Idade'] = df_limpo['Idade'].astype(int) # Convertendo ao original
 print(f"Idades impossíveis substituidas pela mediana: {mediana_idade:.0f}")
+print(df_limpo)
+
+# Sexo: Padronizar valores
+print("Padronizando valores da coluna 'Sexo': ...")
+mapeamento_sexo = {
+    'masc': 'Masculino',
+    'm': 'Masculino',
+    'masculino': 'Masculino',
+    'femi': 'Feminino',
+    'f': 'Feminino',
+    'feminino': 'Feminino',
+    'n/a': 'Indefinido',
+    'outro': 'Indefinido'
+}
+# print (mapeamento_sexo['femi'])
+# Correção: não usar inplace = True
+df_limpo['Sexo'] = df_limpo['Sexo'].replace(mapeamento_sexo)
+print("Valores únicos de 'Sexo' após padronização", df_limpo['Sexo'].unique())
+print(df_limpo['Sexo'])
+
+# Cidade: Padronizar grafias (Ex: "Sao Paulo" para "São Paulo")
+print("Padronizando grafias da coluna 'Cidade'...")
+# CORREÇÃO: Não usar inplace=True, reatribuir o resultado (replace por padrão retorna uma nova série)
+df_limpo['Cidade'] = df_limpo['Cidade'].replace({
+'são paulo': 'São Paulo',
+'sao paulo': 'São Paulo',
+'belo horizonte': 'Belo Horizonte',
+'rio de janeiro': 'Rio de Janeiro',
+'curitiba': 'Curitiba',
+'porto alegre': 'Porto Alegre',
+'brasília': 'Brasília',
+'recife': 'Recife',
+'salvador': 'Salvador'
+})
+print ("Valores únicos de 'Cidade' após padronização:", df_limpo['Cidade'].unique())
+print(df_limpo)
+
+# --- 2.4 Remoção de Duplicados ---
+print("\n --- 2.4 Remoção de Duplicados ---")
+print(f"Registros de duplicados antes da remoção: {df_limpo.duplicated().sum()}")
+df_limpo = df_limpo.drop_duplicates()
+print(f"Registros duplicados após remoção: {df_limpo.duplicated().sum()}")
+
+# --- 3. Dados Limpos (Resultado) ---
+print("\n--- 3. Dados Limpos (Resultado)")
+print(df_limpo)
+print("\nInformações finais do Dataframe:")
+df_limpo.info()
+print("\n Valores nulos finais:")
+print(df_limpo.isnull().sum())
+print("\n Registros duplicados finais:")
+print (df_limpo.duplicated().sum())
