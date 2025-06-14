@@ -17,4 +17,3 @@ if st.button('Clique em mim'):
 if st.button('Reset'):
     st.success("Resetado")
     st.session_state.i = 1
-#1
