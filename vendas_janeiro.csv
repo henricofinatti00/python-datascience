@@ -1,0 +1,9 @@
+data_venda;produto;valor;quantidade
+2023-01-01;Teclado;150.00;2
+2023-01-05;Mouse;50.00;3
+2023-01-10;Monitor;800.00;1
+2023-01-12;Webcam;120.00;1
+2023-01-18;Fone de Ouvido;75.00;2
+2023-01-22;Teclado;150.00;1
+2023-01-25;Cadeira Gamer;1200.00;1
+2023-01-28;Mousepad;20.00;5
